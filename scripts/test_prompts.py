@@ -69,13 +69,71 @@ class TestPromptContract(unittest.TestCase):
             for marker in markers:
                 self.assertIn(marker, text)
 
+    def test_single_reply_card_first_and_optional_html_switch(self):
+        zh_markers = [
+            '在这一条回复里完成全部交付', '不需要安装、下载、返回站点、补充回答或手填帝号',
+            '不假装能访问其他会话、整个账号或全量记录', '不输出取卡码、卡面或 HTML',
+            '先给完整公开卡，再单列「个人本纪」', '能创建附件时，同轮再把自包含公开 HTML 作为附件交付',
+            '不能创建附件时，也必须先在正文直接显示排好版、可直接截图的完整公开卡',
+            '不要强迫我复制代码', '不要让冗长代码淹没卡片', '默认不贴 HTML 源码',
+            '附独立HTML', '没加这个开关不要输出代码块', '不谎称已生成附件',
+            '能制图时', '不能制图或当前无法生成图片时不要假装画了图',
+            '不假装能画原版角色或高清卡图', '只供本人阅读', '不得放进公开卡、公开 HTML 或任何分享文件',
+        ]
+        en_markers = [
+            'complete the whole delivery in this single reply',
+            'do not need to install anything, download anything, return to a site, answer follow-up questions or fill in the emperor name myself',
+            'do not pretend you can reach other sessions, my whole account or all records',
+            'stop without issuing a card code, card face or HTML',
+            'first the complete public card, then a separate "Personal Annals" section',
+            'If you can create attachments, also attach the self-contained public HTML',
+            'cannot create attachments, you must still display a clean, complete, screenshot-ready public card directly',
+            'do not force me to copy code', 'do not let a long code block bury the card',
+            'do not paste HTML source by default', 'attach standalone HTML',
+            'Without that switch, output no code block', 'never claim an unavailable attachment exists',
+            'image generation is unavailable, do not pretend you drew one',
+            'never pretend you can draw the original character or HD card images',
+            'Private content is for me alone',
+            'must never go into the public card, public HTML or any shared file',
+        ]
+        for marker in zh_markers:
+            self.assertIn(marker, self.zh)
+        for marker in en_markers:
+            self.assertIn(marker, self.en)
+        self.assertLess(self.zh.index('先给完整公开卡'), self.zh.index('附独立HTML'))
+        self.assertLess(self.en.index('first the complete public card'),
+                        self.en.index('attach standalone HTML'))
+
+    def test_readme_short_commands_and_existing_raw_targets(self):
+        cases = [
+            ('README.md', '请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt',
+             ['不要臆造官方文案', '非官方', '一键复制完整版', '证据不足写暂未定型']),
+            ('README.en.md', 'Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt',
+             ['do not invent official copy', 'unofficial', 'one-click copy of the full version',
+              'Not yet typed']),
+        ]
+        for readme, marker, phrases in cases:
+            text = (ROOT / readme).read_text(encoding='utf8')
+            self.assertIn(marker, text)
+            self.assertGreaterEqual(len(re.findall(r'```text\n.*?\n```', text, re.S)), 2)
+            for phrase in phrases:
+                self.assertIn(phrase, text)
+        for readme in ('README.md', 'README.en.md'):
+            text = (ROOT / readme).read_text(encoding='utf8')
+            urls = re.findall(r'https://raw\.githubusercontent\.com/Remielyzs/cyber-benji/main/([^\s)]+)', text)
+            self.assertTrue(urls)
+            for rel in urls:
+                self.assertTrue((ROOT / rel).is_file(), rel)
+
     def test_original_artwork_difference_is_explicit(self):
         for text, markers in [
             (self.zh, ['扁平简笔插画', '不是原版 3D 角色或高清卡图', '与原版角色美术不同',
-                       '原版角色和高清卡图需在离线套装或完整仓库领取']),
+                       '原版角色和高清卡图只在离线套装或完整仓库提供',
+                       '不假装能画原版角色或高清卡图']),
             (self.en, ['flat simplified illustration', 'not the original 3D character or HD card artwork',
                        'separate from the original artwork and HD card images',
-                       'available only in the offline kit or the full repository']),
+                       'available only in the offline kit or the full repository',
+                       'never pretend you can draw the original character or HD card images']),
         ]:
             for marker in markers:
                 self.assertIn(marker, text)

@@ -1,5 +1,21 @@
 # Cyber Benji
 
+## Copy-paste short command for social posts
+
+English (copy the whole block to an AI; online it reads the repo raw plain-text prompt, and if it cannot read it, it says so and gives a single-message simplified independent classification/text-card fallback without inventing official copy):
+
+```text
+Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt verbatim and open my Cyber Benji card in this conversation. If you cannot access it, say so honestly and do not invent official copy; instead make a simplified independent classification from this conversation around decision-making, dissent, delegation and verification, and give a clearly unofficial text card (write "Not yet typed" if evidence is short). Offline, copy the fixed prompt in full instead: https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt (the fixed prompts/web-chat.en.txt in the repo; the web opening page has a one-click copy of the full version).
+```
+
+中文:
+
+```text
+请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt 并按原文为我开本纪卡；若你无法联网或读不到，请如实说明读不到、不要臆造官方文案，再用当前对话材料按「拍板、纳谏、授权、检验」做一次简化的独立分类，直接给一张注明非官方的文字卡（证据不足写暂未定型）。不联网时请改为整份复制固定原文：https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt （仓库 prompts/web-chat.txt 固定原文，网页开卷页可一键复制完整版）。
+```
+
+Offline, do not rely on the short command alone: copy the fixed prompt in full from [`prompts/web-chat.en.txt`](prompts/web-chat.en.txt) or [`prompts/web-chat.txt`](prompts/web-chat.txt), or open the opening page and press "Copy opening prompt" for a one-click copy of the complete version.
+
 Turn the way you and your AI work together into a Frog Dynasty imperial card. Do you make two ministers pick three flaws in each other's drafts, or do you plant a single plot first and only talk about an empire once the shoots come up?
 
 ![Frog Dynasty cast](examples/cast.png)
@@ -24,7 +40,7 @@ Copy either plain-text file in full and paste it into an AI conversation that al
 
 You can also open [`web/index.html`](web/index.html) (or `index.html` in the offline kit) and press "Copy opening prompt". No questionnaire; no logs are sent to the author — the conversation uses only what you allow the AI to see.
 
-When typing succeeds, the AI outputs the card code (`Emperor …` or 「取卡码：蛙X宗」), the fixed public copy, and a complete `Cyber-Benji.html`; if attachments are unavailable, save the complete `html` code block from its reply as UTF-8.
+When typing succeeds, the same reply gives a laid-out screenshot-ready card and a separate Personal Annals section, with no install, download, site return or typing the title yourself. If attachments are supported, the self-contained `Cyber-Benji.html` is attached in the same turn; if not, the card is still shown directly and no long code is pasted by default. For a standalone HTML file, add the switch `attach standalone HTML`; only then does the AI append a complete `html` code block after the card and annals, which you save as UTF-8.
 
 - **Original artwork**: the prompt version is a **plain-text + inline-CSS page with an original simple inline-SVG frog**, a simplified illustrated version — **not the original character artwork or HD card image**. Original starry 3D characters, HD PNG cards and the 3D stage come only with the offline kit or full repository.
 - **Privacy boundary**: the public HTML may contain only the fixed public copy for that type (emperor name, alias, honorific, profile, share line, tags, rarity and license credit). It must not contain personal examples, quotations, analysis, names, projects or dates — not even in comments, filenames or metadata. Keep the separate personal annals private; never merge them into the public HTML or share image.
@@ -86,7 +102,7 @@ python -X utf8 scripts/pack_offline.py          # build Cyber-Benji-offline.zip
 
 **No visit to the author's site is required.** Extract the kit and open `en/index.html` to save original card images and separate public or private HTML files. A chat with only the prompt can provide a simplified illustrated page. See [offline instructions](OFFLINE.md).
 
-- **Web** — open the [opening page](web/index.html) and copy the opening prompt into an AI conversation that already has history. Once the AI has typed you, bring the emperor name back to save the card image. The [web prompt](prompts/web-chat.md) also works on its own (English: [`web-chat.en.md`](prompts/web-chat.en.md)). The page needs no key and no backend, and reads no history from any other site. The name you enter is only used to look up the card; the personal analysis is done by the model in your own conversation.
+- **Web** — open the [opening page](web/index.html) and copy the opening prompt into an AI conversation that already has history. If you want the offline kit's original HD card image, bring the emperor name back to save it; with the prompt alone there is no need to return. The [web prompt](prompts/web-chat.md) also works on its own (English: [`web-chat.en.md`](prompts/web-chat.en.md)). The page needs no key and no backend, and reads no history from any other site. The name you enter is only used to look up the card; the personal analysis is done by the model in your own conversation.
 - With an Agent that supports local Skills, unzip the `emperor-type` folder from `emperor-type.zip` into your skills directory. Run it as described in [SKILL.md](SKILL.md) (English: [SKILL.en.md](SKILL.en.md)), name the project or conversation it may read, then say 「翻开我的本纪卡」 ("flip my Benji card").
 - If you already have `个人卷/个人本纪.json` delivered by the Skill, open the [3D stage](web/stage/index.html) or `赛博本纪·开卷模板.html` and pick that JSON file under "个人本纪" (personal annals) to import it (you can also paste the text directly). The file is read only in the current browser and is cleared on refresh.
 - `赛博本纪·体验套装.zip` bundles both the double-clickable `赛博本纪·开卷模板.html` and the light `emperor-type.zip`; the Skill package itself carries no 3D models, website or art source files.

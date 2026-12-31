@@ -1,5 +1,21 @@
 # 赛博本纪 · Cyber Benji
 
+## 可直接发社交平台的短口令
+
+中文（整段复制发给 AI；能联网时会读取仓库 raw 提示词，读不到会诚实说明并给单次消息内可用的简化独立分类/文字卡回退，不臆造官方文案）：
+
+```text
+请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt 并按原文为我开本纪卡；若你无法联网或读不到，请如实说明读不到、不要臆造官方文案，再用当前对话材料按「拍板、纳谏、授权、检验」做一次简化的独立分类，直接给一张注明非官方的文字卡（证据不足写暂未定型）。不联网时请改为整份复制固定原文：https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt （仓库 prompts/web-chat.txt 固定原文，网页开卷页可一键复制完整版）。
+```
+
+English:
+
+```text
+Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt verbatim and open my Cyber Benji card in this conversation. If you cannot access it, say so honestly and do not invent official copy; instead make a simplified independent classification from this conversation around decision-making, dissent, delegation and verification, and give a clearly unofficial text card (write "Not yet typed" if evidence is short). Offline, copy the fixed prompt in full instead: https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt (the fixed prompts/web-chat.en.txt in the repo; the web opening page has a one-click copy of the full version).
+```
+
+不联网时不要只凭短口令，请整份复制固定原文 [`prompts/web-chat.txt`](prompts/web-chat.txt) / [`prompts/web-chat.en.txt`](prompts/web-chat.en.txt)，或打开开卷网页点「复制开卷词」一键复制完整版。
+
 把你和 AI 共事的方式，写成一张蛙朝本纪卡。你会让两位大臣互挑三处错，还是先种一畦，出齐了芽再谈天下？
 
 ![蛙朝角色选集](examples/cast.png)
@@ -22,7 +38,7 @@
 
 也可以打开 [`web/index.html`](web/index.html)（或离线套装的 `index.html`）点「复制开卷词」。无需填问卷，不需把聊天记录交给作者；只在当前对话里使用你允许 AI 看到的内容。
 
-定型后，AI 会给出「取卡码：蛙X宗」或 `Emperor …` 和固定公开文案，并交付可离线打开的 `Cyber-Benji.html`；不能生成附件时，把回答末尾的完整 `html` 代码块以 UTF-8 保存即可。
+定型后，同一条回复会直接给出排好版、可截图的本纪卡和分开的个人本纪，不需要安装、下载、返回站点或手填帝号。能创建附件时同轮附上可离线打开的 `Cyber-Benji.html`；不能创建附件时也先直接显示卡片，默认不贴长代码。确需独立 HTML 文件时，在消息里加开关「附独立HTML」，AI 才会在卡片和小传之后补完整 `html` 代码块，以 UTF-8 保存即可。
 
 - **原画区别**：提示词版只是内联 CSS/纯文本 + 原创简笔蛙 SVG 的**文字简笔插画页**，**不是原版角色美术，也不是高清卡图**。原版星空角色、高清 PNG 卡图和三维登场只随离线套装或完整仓库提供。
 - **隐私边界**：公开 HTML 只能逐字使用该型固定公开文案（帝号、外号、尊号、同型说明、分享句、话题词、收藏等级与许可署名），不得包含个人事例、原话、分析、姓名、项目、日期，连注释、文件名和元数据也不行。AI 另写的个人本纪只留在本人处，不要放进公开 HTML 或分享图。
@@ -84,7 +100,7 @@ python -X utf8 scripts/pack_offline.py          # 生成 Cyber-Benji-offline.zip
 
 **无需访问作者站点。** 完整解压体验套装，双击 `index.html`，输入帝号后可直接保存原版卡图、公开 HTML 和单独的私人本纪网页。只用网页对话也可让 AI 输出简笔插画版 HTML。详见[离线使用说明](OFFLINE.md)。
 
-- **网页** 打开 [开卷页](web/index.html)，复制开卷词到已有历史的 AI 对话。定型后带回三字帝号即可保存卡图。也可以单独使用 [网页提示词](prompts/web-chat.md)。页面无需密钥或后端，不读取其他网站的历史。输入帝号只用于查卡，个人分析由原对话中的模型完成。
+- **网页** 打开 [开卷页](web/index.html)，复制开卷词到已有历史的 AI 对话。定型后若想保存离线套装的原版高清卡，可把三字帝号带回本页；只复制提示词时无需回来。也可以单独使用 [网页提示词](prompts/web-chat.md)。页面无需密钥或后端，不读取其他网站的历史。输入帝号只用于查卡，个人分析由原对话中的模型完成。
 - 使用支持本地 Skill 的 Agent 时，将 `emperor-type.zip` 中的 `emperor-type` 文件夹解压到技能目录。按 [SKILL.md](SKILL.md) 运行，指定允许读取的项目或对话，再说「翻开我的本纪卡」。
 - 已有 Skill 交付的 `个人卷/个人本纪.json` 时，打开 [三维登场](web/stage/index.html) 或 `赛博本纪·开卷模板.html`，在「个人本纪」处选择该 JSON 文件即可导入（也可直接粘贴正文）。文件只在当前浏览器读取，刷新即清除。
 - 「赛博本纪·体验套装.zip」同时附带可双击的 `赛博本纪·开卷模板.html` 和轻量 `emperor-type.zip`；Skill 包本身不放入三维模型、网站或美术源文件。
