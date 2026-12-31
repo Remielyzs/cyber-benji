@@ -2,16 +2,16 @@
 
 ## Copy-paste short command for social posts
 
-English (copy the whole block to an AI; online it reads the repo raw plain-text prompt, and if it cannot read it, it says so and gives a single-message simplified independent classification/text-card fallback without inventing official copy):
+English (copy the whole block to an AI; mainland readers try the Gitee source first and fall back to GitHub, and if neither can be read it says so and gives a single-message simplified independent classification/text-card fallback without inventing official copy):
 
 ```text
-Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt (if it is unreachable, read https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.en.txt instead) and follow its 22-type rules, using only the conversation currently visible, to give me a screenshot-ready Cyber Benji card plus separate personal annals. If neither address can be read, say so clearly and give an unofficial simplified text card instead; do not invent official copy. Write "Not yet typed" if the evidence is short.
+Please first read https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.en.txt (the mainland-friendly source; if it is unreachable, read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt instead) and follow its 22-type rules, using only the conversation currently visible, to give me a screenshot-ready Cyber Benji card plus separate personal annals. If neither address can be read, say so clearly and give an unofficial simplified text card instead; do not invent official copy. Write "Not yet typed" if the evidence is short.
 ```
 
 中文:
 
 ```text
-请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt （大陆网络读不到时改读 https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.txt ），按其中的 22 型规则，只凭当前可见对话，直接给我一张可截图的本纪卡，另附私人小传。两个地址都读不到就明说，改出非官方简版文字卡，不编造官方文案。证据不足写『暂未定型』。
+请先读取 https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.txt （大陆可访问的国内源，可用时优先读它；如果读不到，再读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt ），按其中的 22 型规则，只凭当前可见对话，直接给我一张可截图的本纪卡，另附私人小传。两个地址都读不到就明说，改出非官方简版文字卡，不编造官方文案。证据不足写『暂未定型』。
 ```
 
 Offline, do not rely on the short command alone: copy the fixed prompt in full from [`prompts/web-chat.en.txt`](prompts/web-chat.en.txt) or [`prompts/web-chat.txt`](prompts/web-chat.txt), or open the opening page and press "Copy opening prompt" for a one-click copy of the complete version.

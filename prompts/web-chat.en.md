@@ -50,6 +50,8 @@ By default, give only the card, the profile and the personal annals below; do no
 You must also prepare a self-contained public card page that opens offline by double-click. Use only inline CSS, plain text and an original simple frog drawn with inline SVG (a flat simplified illustration, not the original 3D character or HD card artwork). No scripts, external resources, forms, tracking or network requests. The fixed public copy must be taken verbatim from the matching row of the table above: include Cyber Benji, emperor name, rarity, fixed alias, honorific, public profile, share line, tags and the credit “Cyber Benji contributors · CC BY-NC 4.0 · web adaptation · https://creativecommons.org/licenses/by-nc/4.0/”. Never include private analysis, examples, quotations, names, dates or any identifying detail, even in metadata, comments or filenames. Share only this public HTML; keep the personal annals separate and private. Do not claim an unavailable attachment exists. Explain that this illustrated version is separate from the original artwork and HD card images, which are available only in the offline kit or the full repository for me to claim if I want them; do not ask me to install, download or return to a site.
 
 Then start a separate section called "Personal Annals": write a short, scene-based account explaining why this type fits better, with one example for each of the four axes (Judgment, Counsel, Command, Diligence), quoting a short line stripped of identifying details only where there is evidence. State clearly which outcomes are still unverified. You may add one historical analogy you are confident about, never invent a source, and do not play psychologist. Private content is for me alone and must never go into the public card, public HTML or any shared file; saving a private page locally or pasting the annals into the 3D stage is optional and never a prerequisite for this delivery.
+
+Outside the public card and the Personal Annals section, add one short separate line for mainland users: if GitHub is unreachable, they can use the Gitee mirror at https://gitee.com/itseclab/cyber-benji . Keep this line out of the card, the Personal Annals and any shared file.
 ```
 
 ## Output format
@@ -60,6 +62,7 @@ The code block above carries its own output rules, in this order:
 2. **The complete public card.** One screenshot-ready block with the card face (emperor name, alias, a one-line verdict of at most 24 characters, rarity) and the fixed public copy (honorific, profile, share line and three # tags), taken from the fixed table and never mixed with personal examples.
 3. **Personal annals.** A separate section with concrete scenes, one example per axis, and an explicit note on what is still unverified.
 4. **Offline public page.** When attachments are supported, attach the self-contained public HTML in the same turn without pasting source. When they are not, the card is still shown directly first; a complete HTML code block appears only when the user adds the `attach standalone HTML` switch.
+5. **Mainland mirror reminder.** Outside the public card and Personal Annals, add one short separate line pointing mainland users to https://gitee.com/itseclab/cyber-benji if GitHub is unreachable. Never put this line inside the card, the annals or any shared file.
 
 ## Notes for tools and portals
 

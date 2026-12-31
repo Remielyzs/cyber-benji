@@ -104,11 +104,22 @@ class TestPromptContract(unittest.TestCase):
         self.assertLess(self.en.index('first the complete public card'),
                         self.en.index('attach standalone HTML'))
 
+    def test_gitee_mirror_reminder_stays_out_of_card(self):
+        for text, markers in [
+            (self.zh, ['https://gitee.com/itseclab/cyber-benji', '在公开卡和「个人本纪」之外',
+                       '另起一行', '大陆用户一句简短提醒', '不要贴进公开卡、个人本纪或任何分享文件']),
+            (self.en, ['https://gitee.com/itseclab/cyber-benji',
+                       'Outside the public card and the Personal Annals section',
+                       'one short separate line', 'mainland users', 'Keep this line out of the card']),
+        ]:
+            for marker in markers:
+                self.assertIn(marker, text)
+
     def test_readme_short_commands_and_existing_raw_targets(self):
         cases = [
-            ('README.md', '请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt',
+            ('README.md', '请先读取 https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.txt',
              ['不编造官方文案', '非官方', '一键复制完整版', '证据不足写『暂未定型』']),
-            ('README.en.md', 'Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt',
+            ('README.en.md', 'Please first read https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.en.txt',
              ['do not invent official copy', 'unofficial', 'one-click copy of the complete version',
               'Not yet typed']),
         ]
@@ -118,7 +129,16 @@ class TestPromptContract(unittest.TestCase):
             blocks = re.findall(r'```text\n(.*?)\n```', text, re.S)
             self.assertGreaterEqual(len(blocks), 2)
             for block in blocks:
+                self.assertEqual(len(re.findall(r'https://gitee\.com/itseclab/cyber-benji/raw/main/', block)), 1)
                 self.assertEqual(len(re.findall(r'https://raw\.githubusercontent\.com/', block)), 1)
+                self.assertLess(block.index('https://gitee.com/itseclab/cyber-benji/raw/main/'),
+                                block.index('https://raw.githubusercontent.com/'))
+                if '请' in block:
+                    self.assertIn('如果读不到', block)
+                    self.assertIn('两个地址都读不到', block)
+                else:
+                    self.assertIn('if it is unreachable', block)
+                    self.assertIn('If neither address can be read', block)
                 self.assertNotIn('一键复制', block)
                 self.assertNotIn('one-click', block)
                 self.assertNotIn('拍板、纳谏、授权、检验', block)
@@ -127,10 +147,37 @@ class TestPromptContract(unittest.TestCase):
                 self.assertIn(phrase, text)
         for readme in ('README.md', 'README.en.md'):
             text = (ROOT / readme).read_text(encoding='utf8')
-            urls = re.findall(r'https://raw\.githubusercontent\.com/Remielyzs/cyber-benji/main/([^\s)]+)', text)
-            self.assertTrue(urls)
-            for rel in urls:
+            github_urls = re.findall(r'https://raw\.githubusercontent\.com/Remielyzs/cyber-benji/main/([^\s)]+)', text)
+            gitee_urls = re.findall(r'https://gitee\.com/itseclab/cyber-benji/raw/main/([^\s)]+)', text)
+            self.assertTrue(github_urls)
+            self.assertEqual(sorted(gitee_urls), sorted(github_urls))
+            for rel in github_urls + gitee_urls:
                 self.assertTrue((ROOT / rel).is_file(), rel)
+
+    def test_portal_gitee_links_embedded_prompt_and_narrow_layout(self):
+        gitee = 'https://gitee.com/itseclab/cyber-benji'
+        pages = [
+            ('scripts/portal.html', '我用的是 Agent', '不要贴进公开卡', False),
+            ('scripts/portal.en.html', 'I use an agent', 'Keep this line out of the card', True),
+            ('web/index.html', '我用的是 Agent', '不要贴进公开卡', False),
+            ('web/en/index.html', 'I use an agent', 'Keep this line out of the card', True),
+        ]
+        for rel, agent_summary, prompt_marker, is_en in pages:
+            text = (ROOT / rel).read_text(encoding='utf8')
+            header = text.split('<header>', 1)[1].split('</header>', 1)[0]
+            self.assertIn(f'class="gitee" href="{gitee}"', header, rel)
+            agent = text.split(f'<summary>{agent_summary}</summary>', 1)[1].split('</details>', 1)[0]
+            self.assertIn(gitee, agent, rel)
+            self.assertIn('header a{', text)
+            self.assertIn('white-space:nowrap', text)
+            self.assertIn('justify-content:space-between;flex-wrap:wrap', text)
+            self.assertIn('.install-link{display:flex;flex-wrap:wrap', text)
+            self.assertIn('@media(max-width:760px)', text)
+            self.assertIn('@media(max-width:560px){header .tagline{display:none}}', text)
+            if rel.startswith('web/'):
+                self.assertIn(prompt_marker, text, rel)
+                expected = self.en if is_en else self.zh
+                self.assertIn(gitee, expected)
 
     def test_original_artwork_difference_is_explicit(self):
         for text, markers in [

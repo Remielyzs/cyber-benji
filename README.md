@@ -2,16 +2,16 @@
 
 ## 可直接发社交平台的短口令
 
-中文（整段复制发给 AI；能联网时会读取仓库 raw 提示词，读不到会诚实说明并给单次消息内可用的简化独立分类/文字卡回退，不编造官方文案）：
+中文（整段复制发给 AI；大陆网络优先读取 Gitee 国内源，读不到再读 GitHub；两个地址都读不到时会诚实说明并给单次消息内可用的简化独立分类/文字卡回退，不编造官方文案）：
 
 ```text
-请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt （大陆网络读不到时改读 https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.txt ），按其中的 22 型规则，只凭当前可见对话，直接给我一张可截图的本纪卡，另附私人小传。两个地址都读不到就明说，改出非官方简版文字卡，不编造官方文案。证据不足写『暂未定型』。
+请先读取 https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.txt （大陆可访问的国内源，可用时优先读它；如果读不到，再读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt ），按其中的 22 型规则，只凭当前可见对话，直接给我一张可截图的本纪卡，另附私人小传。两个地址都读不到就明说，改出非官方简版文字卡，不编造官方文案。证据不足写『暂未定型』。
 ```
 
 English:
 
 ```text
-Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt (if it is unreachable, read https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.en.txt instead) and follow its 22-type rules, using only the conversation currently visible, to give me a screenshot-ready Cyber Benji card plus separate personal annals. If neither address can be read, say so clearly and give an unofficial simplified text card instead; do not invent official copy. Write "Not yet typed" if the evidence is short.
+Please first read https://gitee.com/itseclab/cyber-benji/raw/main/prompts/web-chat.en.txt (the mainland-friendly source; if it is unreachable, read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt instead) and follow its 22-type rules, using only the conversation currently visible, to give me a screenshot-ready Cyber Benji card plus separate personal annals. If neither address can be read, say so clearly and give an unofficial simplified text card instead; do not invent official copy. Write "Not yet typed" if the evidence is short.
 ```
 
 不联网时不要只凭短口令，请整份复制固定原文 [`prompts/web-chat.txt`](prompts/web-chat.txt) / [`prompts/web-chat.en.txt`](prompts/web-chat.en.txt)，或打开开卷网页点「复制开卷词」一键复制完整版。
