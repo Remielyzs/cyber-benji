@@ -1,0 +1,40 @@
+<style>
+#local-book textarea{width:100%;min-height:9em;margin:10px 0;color:inherit;background:#111027;border:1px solid #85809a;border-radius:6px}#local-book label{margin-top:6px}footer{width:min(1100px,90%);margin:10px auto 24px;font-size:14px;color:#cbc6dc}footer a{border:0;background:none;color:#edca8e;font-weight:400;padding:6px;text-decoration:underline}#local-book button{font-size:16px}
+</style>
+<script>
+{
+ const en=document.documentElement.lang==='en', tr=(zh,eng)=>en?eng:zh;
+ const terms=@@TERMS@@;
+ const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node};
+ const pub=add($('result').querySelector('.actions'),'button',tr('保存公开网页','Save public HTML'));
+ pub.id='public-page';pub.className='sub';
+ const book=document.createElement('details');book.id='local-book';$('tale').before(book);
+ add(book,'summary',tr('生成私人本纪网页','Create a private HTML page'));
+ add(book,'label',tr('只粘贴 AI 写好的个人本纪，无需聊天记录。','Paste only the personal annals from your AI. Leave out chat logs.')).htmlFor='local-notes';
+ const notes=add(book,'textarea','');notes.id='local-notes';notes.maxLength=50000;notes.autocomplete='off';notes.spellcheck=false;
+ const priv=add(book,'button',tr('保存私人网页','Save private HTML'));priv.id='private-page';priv.disabled=true;
+ add(book,'small',tr('仅在本机生成。文件含私人正文，未加密，请勿转发。公开网页只含角色与小传。','Built locally. This unencrypted file includes your notes. Keep it private. Public pages include only the character and story.'));
+ notes.oninput=()=>priv.disabled=!notes.value.trim();
+ $('retry').addEventListener('click',()=>{notes.value='';priv.disabled=true;book.open=false});
+ function download(personal){
+  if(personal&&!notes.value.trim())return;
+  const name=$('name').textContent, label=personal?tr('私人本纪 · 请勿转发','Private · Do not share'):tr('赛博本纪','Cyber Benji');
+  const page=document.implementation.createHTMLDocument(name+' · '+label);
+  page.documentElement.lang=document.documentElement.lang;
+  const meta=add(page.head,'meta','');meta.setAttribute('charset','utf-8');page.head.prepend(meta);
+  const viewport=add(page.head,'meta','');viewport.name='viewport';viewport.content='width=device-width,initial-scale=1';
+  const csp=add(page.head,'meta','');csp.httpEquiv='Content-Security-Policy';csp.content="default-src 'none';img-src data:;style-src 'unsafe-inline';base-uri 'none';form-action 'none'";
+  add(page.head,'style',`*{box-sizing:border-box}body{margin:0 auto;padding:36px 6vw;max-width:880px;line-height:1.8;font:18px/1.8 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 12%,#30294d,#0c0c20 600px) fixed;color:#f4ebdc;overflow-wrap:anywhere}header{text-align:center;color:#f4cd8c}img{width:min(100%,395px);display:block;margin:0 auto;filter:drop-shadow(0 12px 15px #070616)}h1{font:700 clamp(34px,7vw,60px)/1.15 Georgia,KaiTi,serif;margin:10px 0}blockquote{margin:18px 0;color:#ffda99;font-size:1.25em}details,article{border-top:1px solid #68516d;padding:18px 0}summary{cursor:pointer;color:#ffda99}p,pre{white-space:pre-wrap}pre{font:13px/1.6 system-ui,sans-serif;color:#c9bfd4}small{color:#b2dcdd}@media print{body,header,small,summary,blockquote,pre{background:white;color:black}}`);
+  const header=add(page.body,'header','');add(header,'strong',label);
+  const image=add(header,'img','');image.alt=name;image.src=window.__benjiCurrentPortrait||'';
+  add(header,'h1',name);add(header,'div',$('honor').textContent);
+  add(page.body,'p',$('intro').textContent);add(page.body,'blockquote',$('quote').textContent);add(page.body,'small',$('tag').textContent);
+  if(personal){const article=add(page.body,'article','');add(article,'h2',tr('个人本纪','Personal annals'));add(article,'p',notes.value.trim())}
+  const tale=add(page.body,'details','');add(tale,'summary',$('chapter').textContent+' · '+$('order').textContent);add(tale,'p',$('story').textContent);
+  const credit=add(page.body,'details','');add(credit,'summary',tr('赛博本纪 · 署名与许可','Cyber Benji · Credits and licenses'));add(credit,'pre',terms);
+  const url=URL.createObjectURL(new Blob(['<!doctype html>\n',page.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=(personal?tr('私人勿转发-','Private-'):'Cyber-Benji-')+name+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+ pub.onclick=()=>download(false);priv.onclick=()=>download(true);
+}
+</script>

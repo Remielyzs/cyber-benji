@@ -1,0 +1,24 @@
+赛博本纪 / Cyber Benji
+Copyright © 2026 Cyber Benji contributors. Each contributor retains rights in their own contributions. See NOTICE for credits and third-party components.
+
+This is a source-available project with separate terms for software and creative content. These grants apply only to rights the licensor holds.
+
+1. Software
+
+Original software in scripts/, three/ and web/, including procedural generators, build tools, portal and viewer code, and that same software embedded in generated HTML and JavaScript bundles, is provided under the PolyForm Noncommercial License 1.0.0. See LICENSES/PolyForm-Noncommercial-1.0.0.txt or https://polyformproject.org/licenses/noncommercial/1.0.0 .
+
+2. Creative content
+
+Original project artwork, original character designs and model assets (including secret and bonus editions), card copy, taxonomy text, prompts, documentation and the original expressive content of examples are provided under Creative Commons Attribution-NonCommercial 4.0 International. See LICENSES/CC-BY-NC-4.0.txt or https://creativecommons.org/licenses/by-nc/4.0/ . The software terms continue to apply to code embedded in documents or examples. Credit the Cyber Benji contributors, retain any supplied source and license links, and indicate changes as applicable. If no repository URL was supplied, identify the source as Cyber Benji / 赛博本纪 and the relevant release or file.
+
+3. Personal sharing permission
+
+As an additional permission, you may share rendered card images containing project artwork and copy for personal, noncommercial purposes without adding a separate credit line or license URL if the visible 赛博本纪 or Cyber Benji name is retained. This permission covers rendered card images only, not asset packs, source files, or standalone models.
+
+4. Names and attribution
+
+No trademark license or endorsement is granted. You may identify the project accurately for attribution. Identify modifications and do not present a fork, adapted card set or independent service as an official release. Nothing here restricts uses permitted by law or changes the terms of the licenses above.
+
+5. Scope
+
+These terms do not claim rights in your conversations, personal data or independently authored content. Third-party materials, historical quotations, trademarks and dependencies are not relicensed here. For uses outside the applicable grants, including commercial use not already permitted, obtain separate permission from the relevant rights holders.

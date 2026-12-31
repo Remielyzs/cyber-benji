@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Benji · The Frog Dynasty</title><style>@@STYLE@@</style><header id="top"><p style="margin:0 0 6px"><a href="index.html">Claim your card</a>　·　<a href="../index.html" hreflang="zh-CN" lang="zh-CN">中文版 · 赛博本纪</a></p><h1>Cyber Benji · The Frog Dynasty</h1><p>If your AI sat on the imperial council, what kind of emperor would it say you are? Meet the 22 rulers of the Frog Dynasty.</p><nav>@@NAV@@</nav></header>@@ARTICLES@@
+<script src="../benji-cards.js"></script>
+<script>
+window.BENJI_ART_BASE='../art/';
+const GALLERY=@@GALLERY@@;
+(async()=>{
+ const entries=Object.entries(GALLERY);
+ await Promise.all(entries.map(async ([key,m])=>{
+  try{
+   const still=await BenjiCards.ensureArt(key);
+   const drawn=await BenjiCards.renderCard({key,lang:'en',name:m.name,alias:m.alias,rarity:m.rarity,glow:m.glow,verse:m.verse,idx:m.idx,emblem:m.emblem,sigil:m.sigil,still});
+   const img=document.querySelector('img[data-key="'+key+'"]');
+   if(img){img.src=drawn.dataUrl;img.dataset.ready='1';}
+   const link=document.querySelector('a.card-link[data-key="'+key+'"]');
+   if(link)link.href=drawn.dataUrl;
+  }catch(err){console.error(err);}
+ }));
+ document.documentElement.dataset.galleryReady='1';
+ for(const link of document.querySelectorAll('a.profile-link')){
+  link.addEventListener('click',async ev=>{
+   ev.preventDefault();
+   const key=link.dataset.key,m=GALLERY[key];
+   if(!m)return;
+   try{
+    const still=await BenjiCards.ensureArt(key);
+    const prof=await BenjiCards.renderProfileCard({key,lang:'en',name:m.name,alias:m.alias,rarity:m.rarity,glow:m.glow,verse:m.verse,idx:m.idx,emblem:m.emblem,sigil:m.sigil,still,small:m.small,honor:m.honor,profile:m.profile,quote:m.quote,tags:m.tags});
+    const a=document.createElement('a');
+    a.href=prof.dataUrl;a.download='Cyber-Benji-Profile-'+m.slug+'.png';
+    document.body.append(a);a.click();a.remove();
+   }catch(err){console.error(err);}
+  });
+ }
+})();
+</script></html>

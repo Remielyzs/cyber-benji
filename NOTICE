@@ -1,0 +1,20 @@
+赛博本纪 / Cyber Benji
+Copyright © 2026 Cyber Benji contributors
+
+项目代码（含生成网页内的原创代码）适用 PolyForm Noncommercial 1.0.0。原创角色、美术、模型、隐藏款、提示词和文案适用 CC BY-NC 4.0，以项目方有权许可的范围为限。保留「赛博本纪」或「Cyber Benji」的个人非商业成品晒卡享有 LICENSE 第 3 节的额外许可。网页、素材包和模型不属于这项晒卡例外。个人对话和私人本纪不因使用工具而授予项目方权利。
+
+改编请注明来源和修改，保留随附的署名与许可。项目名称可用于如实说明来源。请勿暗示官方授权、合作或背书。商业合作可向对应权利人提出，公开讨论时请勿附私人记录。
+
+Software · PolyForm Noncommercial 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0/
+Creative content · Creative Commons Attribution-NonCommercial 4.0 International
+https://creativecommons.org/licenses/by-nc/4.0/
+
+The 3D viewer includes the following MIT-licensed components. Their terms and credits remain in the distributed viewer files. The lightweight Skill and static portrait pages do not require these libraries.
+
+Three.js · Copyright © 2010–2025 three.js authors
+https://github.com/mrdoob/three.js · web/stage/THREE-LICENSE.txt
+Meshoptimizer · Copyright (c) 2016–2025 Arseny Kapoulkine
+https://github.com/zeux/meshoptimizer · web/stage/MESHOPT-LICENSE.txt
+
+See LICENSE and LICENSES/ for the project terms. Offline pages carry their own attribution. Independent forks and services should clearly identify their changes and avoid implying endorsement.
