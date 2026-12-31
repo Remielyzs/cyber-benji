@@ -136,9 +136,13 @@ class TestPromptContract(unittest.TestCase):
                 if '请' in block:
                     self.assertIn('如果读不到', block)
                     self.assertIn('两个地址都读不到', block)
+                    self.assertIn('最后在公开卡之外另起一行提醒大陆用户可用 Gitee 镜像 https://gitee.com/itseclab/cyber-benji', block)
+                    self.assertIn('不要贴进公开卡', block)
                 else:
                     self.assertIn('if it is unreachable', block)
                     self.assertIn('If neither address can be read', block)
+                    self.assertIn('Finally, outside the public card, add one separate line reminding mainland users that they can use the Gitee mirror https://gitee.com/itseclab/cyber-benji', block)
+                    self.assertIn('do not put it inside the card', block)
                 self.assertNotIn('一键复制', block)
                 self.assertNotIn('one-click', block)
                 self.assertNotIn('拍板、纳谏、授权、检验', block)
@@ -157,17 +161,29 @@ class TestPromptContract(unittest.TestCase):
     def test_portal_gitee_links_embedded_prompt_and_narrow_layout(self):
         gitee = 'https://gitee.com/itseclab/cyber-benji'
         pages = [
-            ('scripts/portal.html', '我用的是 Agent', '不要贴进公开卡', False),
-            ('scripts/portal.en.html', 'I use an agent', 'Keep this line out of the card', True),
-            ('web/index.html', '我用的是 Agent', '不要贴进公开卡', False),
-            ('web/en/index.html', 'I use an agent', 'Keep this line out of the card', True),
+            ('scripts/portal.html', '我用的是 Agent', '不要贴进公开卡', False,
+             'Gitee 镜像 ↗', 'Gitee 镜像查看安装说明 ↗'),
+            ('scripts/portal.en.html', 'I use an agent', 'Keep this line out of the card', True,
+             'Gitee mirror ↗', 'Gitee mirror for mainland users ↗'),
+            ('web/index.html', '我用的是 Agent', '不要贴进公开卡', False,
+             'Gitee 镜像 ↗', 'Gitee 镜像查看安装说明 ↗'),
+            ('web/en/index.html', 'I use an agent', 'Keep this line out of the card', True,
+             'Gitee mirror ↗', 'Gitee mirror for mainland users ↗'),
         ]
-        for rel, agent_summary, prompt_marker, is_en in pages:
+        for rel, agent_summary, prompt_marker, is_en, header_label, agent_label in pages:
             text = (ROOT / rel).read_text(encoding='utf8')
             header = text.split('<header>', 1)[1].split('</header>', 1)[0]
             self.assertIn(f'class="gitee" href="{gitee}"', header, rel)
             agent = text.split(f'<summary>{agent_summary}</summary>', 1)[1].split('</details>', 1)[0]
             self.assertIn(gitee, agent, rel)
+            labels = re.findall(r'<a[^>]*href="https://gitee\.com/itseclab/cyber-benji"[^>]*>([^<]*)</a>', text)
+            self.assertIn(header_label, labels, rel)
+            self.assertIn(agent_label, labels, rel)
+            for label in labels:
+                self.assertNotIn('{{', label, rel)
+                self.assertNotIn('PERSON_', label, rel)
+                self.assertNotIn('SECRET_', label, rel)
+            self.assertNotIn('{{PERSON_', text, rel)
             self.assertIn('header a{', text)
             self.assertIn('white-space:nowrap', text)
             self.assertIn('justify-content:space-between;flex-wrap:wrap', text)
