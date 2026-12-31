@@ -31,11 +31,11 @@
 
 仓库名是 `cyber-benji`，但 Skill 目录名必须是 **`emperor-type`**（`SKILL.md` 的 `name: emperor-type`；发布包 `emperor-type.zip` 顶层目录也是 `emperor-type/`）。用 Python 3.10+ 标准库即可出卡，可选本机 Edge/Chrome 渲染 PNG，无需先装 Node 或 Python 第三方包。
 
-**真实可用的本地克隆（推荐直接克隆成 `emperor-type`）：**
+**真实可用的克隆命令（直接从公开仓库克隆，并命名为 `emperor-type`）：**
 
 ```powershell
-# 从已有本地仓库克隆；把 <repo-path> 换成你的 checkout（如 D:\Project\本地处理\cyber-benji）
-git clone <repo-path> emperor-type
+# 从公开仓库克隆并直接命名为 emperor-type
+git clone https://github.com/Remielyzs/cyber-benji.git emperor-type
 cd emperor-type
 python -X utf8 scripts/deliver.py examples/verdict.sample.json --out "$env:TEMP\benji-demo"
 ```
@@ -46,7 +46,7 @@ python -X utf8 scripts/deliver.py examples/verdict.sample.json --out "$env:TEMP\
 
 ```powershell
 # 1) 直接克隆进技能目录（目录名必须为 emperor-type）
-git clone <repo-path> "$HOME\.agents\skills\emperor-type"
+git clone https://github.com/Remielyzs/cyber-benji.git "$HOME\.agents\skills\emperor-type"
 
 # 2) 已在别处克隆为 cyber-benji：改名或建目录联接
 Rename-Item .\cyber-benji emperor-type
@@ -145,17 +145,14 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/render_court.py -- 
 `web/` 就是完整静态站根目录：`web/index.html` 中文领卡页，`web/stage/` 三维登场页（页头 `EN / 中文` 按钮运行时切换，也可用 `?lang=en`），`web/en/` 英文领卡页与 22 型英文静态图鉴（`web/en/gallery.html`），`web/en/stage/index.html` 为跳转到 `stage/index.html?lang=en` 的桩页。中英页面互相链接，均为相对路径。
 
 ```sh
-# GitHub
-git add -A && git commit -m "Release Cyber Benji"
-git remote add origin git@github.com:<owner>/cyber-benji.git
-git push -u origin main
-
-# Cloudflare Pages（wrangler.toml 已指向 web/）
+# Cloudflare Pages：从公开仓库 https://github.com/Remielyzs/cyber-benji 的 main 分支部署
+# 方式一 · Git 集成（推荐）：Pages 项目连接该公开仓库，生产分支填 main，构建命令留空，输出目录填 web
+# 方式二 · 本地上传（wrangler.toml 的 pages_build_output_dir 已指向 web/）
 wrangler login          # 或在环境里设置 CLOUDFLARE_API_TOKEN
 wrangler pages deploy   # 首次会创建 cyber-benji 项目
 ```
 
-只要推送的是公开仓库，也可以改用 Pages 的 Git 集成：构建命令留空，输出目录填 `web`。`web/_headers` 已给模型和卡图设置缓存策略。
+已克隆的本地仓库直接 `git pull` 更新即可，无需再执行 `git remote add origin`；`web/_headers` 已给模型和卡图设置缓存策略。
 
 ## 许可与商业合作
 

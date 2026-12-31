@@ -33,11 +33,11 @@ When typing succeeds, the AI outputs the card code (`Emperor …` or 「取卡�
 
 The repository is named `cyber-benji`, while the Skill directory must be **`emperor-type`** (`name: emperor-type` in `SKILL.md`; the top folder inside `emperor-type.zip` is also `emperor-type/`). Card delivery needs Python 3.10+ standard library only; optional local Edge/Chrome renders the PNG. No Node or third-party Python packages are needed to issue a card.
 
-**Working local clone (clone directly as `emperor-type`):**
+**Working clone command (clone straight from the public repository as `emperor-type`):**
 
 ```powershell
-# Clone from a local checkout; replace <repo-path> with your checkout (e.g. D:\Project\本地处理\cyber-benji)
-git clone <repo-path> emperor-type
+# Clone from the public repository directly as emperor-type
+git clone https://github.com/Remielyzs/cyber-benji.git emperor-type
 cd emperor-type
 python -X utf8 scripts/deliver.py examples/verdict.sample.json --out "$env:TEMP\benji-demo"
 ```
@@ -48,7 +48,7 @@ python -X utf8 scripts/deliver.py examples/verdict.sample.json --out "$env:TEMP\
 
 ```powershell
 # 1) Clone straight into the skills folder (folder name must be emperor-type)
-git clone <repo-path> "$HOME\.agents\skills\emperor-type"
+git clone https://github.com/Remielyzs/cyber-benji.git "$HOME\.agents\skills\emperor-type"
 
 # 2) Already cloned as cyber-benji: rename it, or create a junction
 Rename-Item .\cyber-benji emperor-type
@@ -157,17 +157,14 @@ The sample command rebuilds the first character. Numbers run from 0 to 21, and b
 | `/en/gallery.html` | English static gallery of the 22 types |
 
 ```sh
-# GitHub
-git add -A && git commit -m "Release Cyber Benji"
-git remote add origin git@github.com:<owner>/cyber-benji.git
-git push -u origin main
-
-# Cloudflare Pages (wrangler.toml already points at web/)
+# Cloudflare Pages: deploy from the `main` branch of https://github.com/Remielyzs/cyber-benji
+# Option 1 · Git integration (recommended): connect the Pages project to that public repository, production branch main, build command empty, output directory web
+# Option 2 · Direct upload (wrangler.toml's pages_build_output_dir already points at web/)
 wrangler login          # or set CLOUDFLARE_API_TOKEN in the environment
 wrangler pages deploy   # the first run creates the cyber-benji project
 ```
 
-As long as you push a public repository, you can also use the Pages Git integration: leave the build command empty and set the output directory to `web`. `web/_headers` already sets cache policy for the models and card images.
+An existing clone only needs `git pull` to update — do not run `git remote add origin` again. `web/_headers` already sets cache policy for the models and card images.
 
 ## License and commercial use
 
