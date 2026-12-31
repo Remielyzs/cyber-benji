@@ -107,15 +107,22 @@ class TestPromptContract(unittest.TestCase):
     def test_readme_short_commands_and_existing_raw_targets(self):
         cases = [
             ('README.md', '请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt',
-             ['不要臆造官方文案', '非官方', '一键复制完整版', '证据不足写暂未定型']),
+             ['不编造官方文案', '非官方', '一键复制完整版', '证据不足写『暂未定型』']),
             ('README.en.md', 'Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt',
-             ['do not invent official copy', 'unofficial', 'one-click copy of the full version',
+             ['do not invent official copy', 'unofficial', 'one-click copy of the complete version',
               'Not yet typed']),
         ]
         for readme, marker, phrases in cases:
             text = (ROOT / readme).read_text(encoding='utf8')
             self.assertIn(marker, text)
-            self.assertGreaterEqual(len(re.findall(r'```text\n.*?\n```', text, re.S)), 2)
+            blocks = re.findall(r'```text\n(.*?)\n```', text, re.S)
+            self.assertGreaterEqual(len(blocks), 2)
+            for block in blocks:
+                self.assertEqual(len(re.findall(r'https://raw\.githubusercontent\.com/', block)), 1)
+                self.assertNotIn('一键复制', block)
+                self.assertNotIn('one-click', block)
+                self.assertNotIn('拍板、纳谏、授权、检验', block)
+                self.assertNotIn('decision-making, dissent', block)
             for phrase in phrases:
                 self.assertIn(phrase, text)
         for readme in ('README.md', 'README.en.md'):

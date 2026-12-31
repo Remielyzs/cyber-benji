@@ -2,16 +2,16 @@
 
 ## 可直接发社交平台的短口令
 
-中文（整段复制发给 AI；能联网时会读取仓库 raw 提示词，读不到会诚实说明并给单次消息内可用的简化独立分类/文字卡回退，不臆造官方文案）：
+中文（整段复制发给 AI；能联网时会读取仓库 raw 提示词，读不到会诚实说明并给单次消息内可用的简化独立分类/文字卡回退，不编造官方文案）：
 
 ```text
-请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt 并按原文为我开本纪卡；若你无法联网或读不到，请如实说明读不到、不要臆造官方文案，再用当前对话材料按「拍板、纳谏、授权、检验」做一次简化的独立分类，直接给一张注明非官方的文字卡（证据不足写暂未定型）。不联网时请改为整份复制固定原文：https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt （仓库 prompts/web-chat.txt 固定原文，网页开卷页可一键复制完整版）。
+请读取 https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.txt ，按其中的 22 型规则，只凭当前可见对话，直接给我一张可截图的本纪卡，另附私人小传。读不到规则就明说，改出非官方简版文字卡，不编造官方文案。证据不足写『暂未定型』。
 ```
 
 English:
 
 ```text
-Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt verbatim and open my Cyber Benji card in this conversation. If you cannot access it, say so honestly and do not invent official copy; instead make a simplified independent classification from this conversation around decision-making, dissent, delegation and verification, and give a clearly unofficial text card (write "Not yet typed" if evidence is short). Offline, copy the fixed prompt in full instead: https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt (the fixed prompts/web-chat.en.txt in the repo; the web opening page has a one-click copy of the full version).
+Please read https://raw.githubusercontent.com/Remielyzs/cyber-benji/main/prompts/web-chat.en.txt and follow its 22-type rules, using only the conversation currently visible, to give me a screenshot-ready Cyber Benji card plus separate personal annals. If you cannot read the rules, say so clearly and give an unofficial simplified text card instead; do not invent official copy. Write "Not yet typed" if the evidence is short.
 ```
 
 不联网时不要只凭短口令，请整份复制固定原文 [`prompts/web-chat.txt`](prompts/web-chat.txt) / [`prompts/web-chat.en.txt`](prompts/web-chat.en.txt)，或打开开卷网页点「复制开卷词」一键复制完整版。
